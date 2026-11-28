@@ -11,7 +11,7 @@ $buildPath = (Resolve-Path (Join-Path $repoRoot $BuildFolder)).Path
 if ($BuildLabel -notmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,39}$') { throw 'BuildLabel may contain only letters, numbers, and hyphens, and must be at most 40 characters.' }
 if (-not (Test-Path -LiteralPath $InnoCompilerPath -PathType Leaf)) { throw "The Inno Setup compiler was not found: $InnoCompilerPath" }
 
-$versionSource = Get-Content -LiteralPath (Join-Path $repoRoot 'src\KiWeaveBuildIdentity.cs') -Raw
+$versionSource = Get-Content -LiteralPath (Join-Path $repoRoot 'src\PublicBuildIdentity.cs') -Raw
 if ($versionSource -notmatch 'CurrentVersion\s*=\s*"(?<version>[^"]+)"') { throw 'Could not read the KiWeave product version.' }
 $version = $Matches.version
 if ($version -notmatch '^1\.0\.0-beta\.5(?:[-+].*)?$') { throw "Expected the beta.5 product version, found $version." }

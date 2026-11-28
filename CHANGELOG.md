@@ -1,5 +1,8 @@
+## Unreleased
+- Added a separate public WPF port under `src` while preserving the previous public WinForms tree under `archive/winforms`. The published Beta 5 binaries still come from the private WPF source; the public port is not yet feature-complete.
+
 ## 1.0.0-beta.5 (October 30, 2026)
-- Replaced the previous desktop interface with the WPF build distributed in the Beta 5 release packages; the WPF source remains local.
+- Beta 5 release packages use the private WPF build; its source remains private.
 - Added .kiweave configuration export, tray launch controls, and the expanded action picker, while retaining existing mappings and profiles.
 - Added media-session toasts, Discord voice controls, and monitor DDC/CI actions including explicit backlight off/on commands.
 - Improved display-refresh-aware rendering and smooth scrolling, plus stability for profiles, action queues, integrations, and recovery.

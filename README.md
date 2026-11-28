@@ -10,6 +10,8 @@
 
 Current development build: **1.0.0-beta.5**. This beta is still under active validation and is not the final 1.0 release. Optional update checks run at launch and every 12 hours while KiWeave stays open; they remain blocked by the master network switch and only notify.
 
+**Public source transition:** this repository now contains an independent WPF port in `src`; the previous public WinForms source is preserved in `archive/winforms`. The port is incomplete and is not the source used to produce the published Beta 5 binaries. Those binaries were built from private WPF source, which remains private and is not included here. Some capabilities listed below describe the Beta 5 binary and have not yet been ported to the public WPF app.
+
 A Windows tray app for turning F1 through F12 and custom global hotkeys into personal actions, profiles, app integrations, and automations. Remapping works offline; an optional background check looks for newer versions on GitHub.
 
 ## What KiWeave can do
@@ -92,7 +94,7 @@ Run **bin/KiWeave.exe**, or use the installed **KiWeave** entry in Windows Searc
 
 ## Update notifications
 
-When both **Allow network access** and update checks are enabled in Settings, KiWeave quietly checks public, stable `vX.Y.Z` releases through GitHub's HTTPS API at launch. **Check for updates** runs the same check on demand. If a release is newer than the installed version, it shows a Windows notification linking to that release. It never downloads or installs an update, needs no Git installation or GitHub account, and uses an eight-second limit. Alpha and beta GitHub prereleases are ignored by the stable update checker. If the repository is private, GitHub is unavailable, or the PC is offline, the launch check is skipped without delaying startup. A release needs a matching version bump in `src/UpdateChecker.cs` and a published GitHub release. Ordinary commits and tags alone do not trigger notifications.
+When both **Allow network access** and update checks are enabled in Settings, KiWeave quietly checks public, stable `vX.Y.Z` releases through GitHub's HTTPS API at launch. **Check for updates** runs the same check on demand. If a release is newer than the installed version, it shows a Windows notification linking to that release. It never downloads or installs an update, needs no Git installation or GitHub account, and uses an eight-second limit. Alpha and beta GitHub prereleases are ignored by the stable update checker. If the repository is private, GitHub is unavailable, or the PC is offline, the launch check is skipped without delaying startup. The archived legacy implementation's checker is in `archive/winforms/src/UpdateChecker.cs`; the public WPF port does not yet include this feature. Ordinary commits and tags alone do not trigger notifications.
 
 DDC/CI supports detected monitor brightness, contrast, and hardware-volume actions, plus separate backlight-minimum/maximum and monitor-standby/wake actions on compatible displays. Backlight minimum writes 0% brightness and does not power off the display; maximum does not restore a previous level. These monitor standby/wake actions use the monitor power-mode control and are distinct from brightness. See [DDC-CI.md](DDC-CI.md) for setup, compatibility, and verification.
 
@@ -108,7 +110,7 @@ Safe Mode validates the saved configuration, profiles, and preferences without a
 
 Safe Mode will not run beside an existing normal KiWeave process. Exit the running app first so recovery cannot coexist with active hooks or registered hotkeys.
 
-Run `./install.ps1` from PowerShell for the one-file install flow. If the default build is missing, it builds KiWeave and the red `UninstallKiWeave.exe` automatically, installs both per-user, and creates Start Menu shortcuts. No account or administrator access is needed. You can still run `./build.ps1` directly for a portable build, or pass `-SourceExe` to install a different local build. This x64 build uses the Windows .NET Framework 4.x runtime; it is not a bundled .NET runtime or an ARM64 build. Intended for Windows 10/11 x64; tested on one Windows 11 machine only.
+Run `./build.ps1` in PowerShell with the .NET 10 SDK to create a self-contained WPF x64 build. `./install.ps1` copies that build into the per-user Programs folder and creates Start Menu shortcuts; pass `-SourceExe` to install another local build. The published Beta 5 packages are separate from this incomplete public port. Intended for Windows 10/11 x64; ARM64 is not supported.
 
 First-run defaults are **all keys Pass through, remapping off, and Windows startup off**. A blue F icon appears in the notification area. If another copy is running, use that icon to open it.
 
@@ -194,7 +196,7 @@ The **Privacy Center** lists every network-capable KiWeave feature, the current 
 
 Download the **KiWeave Setup** installer or portable ZIP from [Releases](https://github.com/Justa-Doge/KiWeave/releases). The portable archive includes the runtime; neither package needs a separate .NET installation. Each release includes `SHA256SUMS.txt` so you can verify the downloads.
 
-Beta 5 uses the WPF desktop build distributed as release binaries. Its source stays out of this repository. The release workflow verifies the exact uploaded installer, portable archive, and checksums; it does not rebuild the app. Publishing is a separate manual action after the draft package is reviewed.
+The published Beta 5 binaries use a private WPF build. The release workflow verifies the exact uploaded installer, portable archive, and checksums; it does not rebuild the app. The public WPF port in this repository is independent and is not used by that workflow yet. Publishing is a separate manual action after the draft package is reviewed.
 
 To prepare a Beta 5 release:
 
@@ -204,7 +206,7 @@ Run **Verify and publish KiWeave Beta 5** manually, build the private WPF packag
 
 The searchable library now contains 458 unique actions across 18 categories (458 entries across 18 categories) including Windows and window management, audio devices, Discord, Spotify, OBS Studio, PowerToys, text editing, File Explorer, Chrome, VS Code, taskbar, Settings pages, folders, monitor controls, and Windows tools. **Expanded action library (2026-10-23).** Filter by category or search by name, category, context, shortcut, or target. The sequence builder shares the same catalog. Existing saved hotkeys are unchanged.
 
-App-specific shortcuts require that app be focused and use its default key bindings. Settings pages depend on Windows version and hardware; presets open pages rather than automatically changing settings. Tools are included only when their executable exists. Catalog definitions live in the previous public source tree.
+App-specific shortcuts require that app be focused and use its default key bindings. Settings pages depend on Windows version and hardware; presets open pages rather than automatically changing settings. Tools are included only when their executable exists. Catalog definitions are preserved in `archive/winforms/src/ExpandedActions.cs` and are being wired into the public WPF port.
 
 References: [Windows shortcuts](https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows), [Settings URIs](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings), [Chrome shortcuts](https://support.google.com/chrome/answer/157179?hl=en), and [VS Code defaults](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf).
 

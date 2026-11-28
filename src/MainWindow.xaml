@@ -1,0 +1,121 @@
+<Window x:Class="FunctionRowRemapper.WpfPort.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KiWeave" Width="1120" Height="760" MinWidth="920" MinHeight="620"
+        Background="{StaticResource Canvas}" Foreground="{StaticResource Text}"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="210" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="#101118" Padding="22,24">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{StaticResource Accent}" HorizontalAlignment="Left" Margin="0,0,0,18">
+            <TextBlock Text="F" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="KiWeave" FontSize="22" FontWeight="SemiBold" />
+          <TextBlock Text="A little more control." Foreground="{StaticResource Muted}" Margin="0,3,0,32" />
+          <TextBlock Text="WORKSPACE" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,0,0,10" />
+          <Button Content="Function keys" HorizontalContentAlignment="Left" Click="FunctionKeys_Click" />
+            <Button x:Name="CustomHotkeysNav" Content="Custom hotkeys" HorizontalContentAlignment="Left" Click="CustomHotkeys_Click" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <TextBlock Text="ALWAYS IN CONTROL" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,0,0,12" />
+          <TextBlock Text="Hold Ctrl + Alt + Shift&#10;for 1.5s to pause." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,24" />
+          <Button Content="Settings" HorizontalContentAlignment="Left" Click="Settings_Click" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" Margin="28,24,28,18">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid Grid.Row="0" Margin="0,0,0,18">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="PageTitle" Text="Function keys" FontSize="30" FontWeight="SemiBold" />
+          <TextBlock Text="Small keys. Big possibilities." Foreground="{StaticResource Muted}" Margin="0,5,0,0" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+          <CheckBox x:Name="EnabledBox" Content="Shortcuts enabled" VerticalAlignment="Center" Margin="0,9,18,0" Click="EnabledBox_Click" />
+          <Button Content="Profile: Default" IsEnabled="False" />
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="320" /><ColumnDefinition Width="20" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="{StaticResource Panel}" BorderBrush="#58328B" BorderThickness="1" CornerRadius="16" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="ListTitle" DockPanel.Dock="Top" Text="Your function row" FontWeight="SemiBold" Margin="2,0,0,12" />
+            <StackPanel x:Name="CustomCommands" DockPanel.Dock="Bottom" Visibility="Collapsed" Margin="0,10,0,0">
+              <Button Content="Add shortcut" Click="AddCustomHotkey_Click" />
+              <Button Content="Duplicate" Click="DuplicateCustomHotkey_Click" />
+              <Button Content="Remove" Click="RemoveCustomHotkey_Click" />
+            </StackPanel>
+            <ListBox x:Name="KeyList" Background="Transparent" BorderThickness="0" SelectionChanged="KeyList_SelectionChanged" ScrollViewer.VerticalScrollBarVisibility="Auto">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,3">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="56" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Background="{StaticResource PanelRaised}" BorderBrush="#58328B" BorderThickness="1" CornerRadius="8" Padding="9,5" HorizontalAlignment="Left"><TextBlock Text="{Binding Key}" FontWeight="SemiBold" /></Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Summary}" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </Border>
+        <Border Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="#58328B" BorderThickness="1" CornerRadius="16" Padding="24">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="SelectedKey" Text="F1" FontSize="24" FontWeight="SemiBold" />
+              <TextBlock Text="Choose what happens when you press this key." Foreground="{StaticResource Muted}" Margin="0,8,0,20" />
+              <StackPanel x:Name="CustomShortcutPanel" Visibility="Collapsed">
+                <TextBlock Text="Shortcut" Foreground="{StaticResource Accent}" />
+                <TextBox x:Name="CustomShortcutBox" Margin="0,5,0,14" Padding="9,7" Background="{StaticResource PanelRaised}" Foreground="{StaticResource Text}" BorderBrush="#58328B" />
+                <TextBlock Text="Use Ctrl, Alt, Shift, or Win with a key. Dedicated media buttons can be used alone." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16" />
+              </StackPanel>
+              <TextBlock Text="Action category" Foreground="{StaticResource Accent}" />
+              <ComboBox x:Name="CategoryBox" SelectionChanged="CategoryBox_SelectionChanged" />
+              <TextBlock Text="Action" Foreground="{StaticResource Accent}" />
+              <ComboBox x:Name="ActionBox" SelectionChanged="ActionBox_SelectionChanged" />
+              <StackPanel x:Name="TargetFields">
+                <TextBlock Text="Target" Foreground="{StaticResource Accent}" />
+                <TextBox x:Name="TargetBox" Margin="0,5,0,14" Padding="9,7" Background="{StaticResource PanelRaised}" Foreground="{StaticResource Text}" BorderBrush="#58328B" />
+                <TextBlock Text="Arguments (optional)" Foreground="{StaticResource Accent}" />
+                <TextBox x:Name="ArgumentsBox" Margin="0,5,0,14" Padding="9,7" Background="{StaticResource PanelRaised}" Foreground="{StaticResource Text}" BorderBrush="#58328B" />
+                <StackPanel x:Name="WorkingDirectoryFields">
+                  <TextBlock Text="Working directory (optional)" Foreground="{StaticResource Accent}" />
+                  <TextBox x:Name="WorkingDirectoryBox" Margin="0,5,0,14" Padding="9,7" Background="{StaticResource PanelRaised}" Foreground="{StaticResource Text}" BorderBrush="#58328B" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel x:Name="MonitorFields" Visibility="Collapsed">
+                <TextBlock Text="Monitor" Foreground="{StaticResource Accent}" />
+                <ComboBox x:Name="MonitorBox" SelectionChanged="MonitorBox_SelectionChanged" />
+                <TextBlock Text="Control" Foreground="{StaticResource Accent}" />
+                <ComboBox x:Name="MonitorControlBox" SelectionChanged="MonitorControlBox_SelectionChanged" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                  <TextBlock Text="Step (%)" VerticalAlignment="Center" Margin="0,0,12,0" />
+                  <TextBox x:Name="MonitorStepBox" Width="72" Text="5" Padding="8,6" Background="{StaticResource PanelRaised}" Foreground="{StaticResource Text}" BorderBrush="#58328B" />
+                  <Button x:Name="DetectMonitors" Content="Detect monitors" Click="DetectMonitors_Click" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock x:Name="StatusText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,10,0,0" />
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+      <DockPanel Grid.Row="2" Margin="0,14,0,0">
+        <TextBlock x:Name="FooterText" Text="Ready" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="More" Click="More_Click" />
+          <Button Content="Hide to tray" Click="HideToTray_Click" />
+          <Button Content="Save changes" Background="{StaticResource Accent}" Click="Save_Click" />
+        </StackPanel>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>
